@@ -1,0 +1,15 @@
+# Python requirements for LOCAL steps (001, 004, 006-010, 013, 014)
+# Install with:  pip install -r requirements_local.txt
+#
+# HPC steps (002, 003, 011) use separate conda environments:
+#   SE3nv    — RF Diffusion      (envs/001_hpc_setup_rfdiffusion_env.sh)
+#   mlfold   — ProteinMPNN/MPNN  (envs/002_hpc_setup_mpnn_env.sh)
+#   pyrosetta — PyRosetta        (envs/003_hpc_setup_pyrosetta_env.sh)
+
+biopython>=1.80
+numpy>=1.24,<2
+pandas>=1.5
+scipy>=1.10
+matplotlib>=3.7
+seaborn>=0.12
+pyyaml>=6.0

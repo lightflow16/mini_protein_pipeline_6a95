@@ -1,0 +1,37 @@
+# Validation and filtration thresholds for binder designs
+# Designs must pass ALL criteria to be retained
+# Set a threshold to -1 or null to skip that check
+
+filters:
+  # ProteinMPNN score (lower = better)
+  mpnn_score_max: 0.8
+
+  # Structure confidence (0-100, higher = better)
+  # From AlphaFold pLDDT or DeepAccNet mean confidence
+  plddt_min: 70
+  plddt_interface_min: 60   # At binding interface
+
+  # Predicted Aligned Error (Å) - lower = better
+  # From AlphaFold PAE at interface
+  pae_interface_max: 10
+
+  # Interface metrics
+  buried_surface_area_min: 400   # Ų (square Angstroms)
+  n_contacts_min: 5             # Residue-residue contacts at interface
+  shape_complementarity_min: 0.5 # Sc value 0-1
+
+  # Binding energy (kcal/mol) - more negative = stronger binding
+  interface_delta_max: 0        # Rosetta interface_delta, want < 0
+  ddg_bind_max: 10              # ΔΔG of binding, allow up to +10 (weaker)
+
+  # MD stability (after short simulation)
+  rmsd_final_max: 3.0           # Å from starting structure
+  contacts_retention_min: 0.7   # Fraction of interface contacts retained
+
+# Weights for composite ranking (optional)
+# ranking:
+#   mpnn_score: 0.2
+#   plddt: 0.2
+#   interface_energy: 0.3
+#   bsa: 0.15
+#   md_stability: 0.15

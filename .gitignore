@@ -1,0 +1,28 @@
+# Output files — do not commit large data
+*.pdb
+*.cif
+*.fa
+*.fasta
+*.jsonl
+*.trb
+*.pkl
+
+# Results / scratch folders
+output/
+scratch/
+validation/pyrosetta_pdbs_*/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Logs
+*.out
+*.err
+*.log
+
+# Env / secrets — never commit
+*.env.local
+.env
+
+# Configs you may keep:
+# configs/pipeline_6a95.env  ← kept (no secrets, only path templates)
